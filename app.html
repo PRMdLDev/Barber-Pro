@@ -1,0 +1,59 @@
+<script>
+const $ = (s,root=document)=>root.querySelector(s);
+const $$ = (s,root=document)=>[...root.querySelectorAll(s)];
+function toast(msg){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.append(t)}t.textContent=msg;setTimeout(()=>t.remove(),3500)}
+async function callServer(name,...args){
+ const endpoint=(window.BARBER_CONFIG&&window.BARBER_CONFIG.API_URL)||'';
+ if(!endpoint) throw new Error('Configure o endereço do Cloudflare Worker no arquivo config.js.');
+ const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:name,args})});
+ if(!response.ok) throw new Error('Falha na conexão com o servidor ('+response.status+').');
+ const result=await response.json();
+ if(!result||result.ok!==true) throw new Error(result&&result.error?result.error:'Resposta inválida do servidor.');
+ return result.data;
+}
+function imageUrl(value){
+ const raw=String(value||'').trim(); if(!raw)return '';
+ const m=raw.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/);
+ if(m)return 'https://drive.google.com/uc?export=view&id='+m[1];
+ return raw;
+}
+function escapeAttr(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function fmtDate(d){if(!d)return '—';try{return new Date(d+'T12:00:00').toLocaleDateString('pt-BR')}catch(e){return d}}
+function statusPill(s){
+ const cls=s==='Confirmado'||s==='Concluído'?'green':s?.includes('Cancelado')?'red':s==='Não compareceu'?'gray':'';
+ return `<span class="status ${cls}">${s||'—'}</span>`;
+}
+function showInstallOffer(){
+ const key='barberpro-install-dismissed';
+ if(localStorage.getItem(key))return;
+ const banner=$('#installBanner');if(!banner)return;
+ let deferred=null;
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;banner.classList.add('show')});
+ setTimeout(()=>{if(!deferred&&!sessionStorage.getItem('install-seen'))banner.classList.add('show')},1800);
+ $('#installNow')?.addEventListener('click',async()=>{
+  if(deferred){deferred.prompt();await deferred.userChoice;banner.classList.remove('show')}
+  else{alert('Para adicionar à tela inicial: no Android, abra o menu ⋮ do navegador e escolha "Instalar app" ou "Adicionar à tela inicial". No iPhone, toque em Compartilhar e depois "Adicionar à Tela de Início".')}
+ });
+ $('#installLater')?.addEventListener('click',()=>{banner.classList.remove('show');localStorage.setItem(key,'1');sessionStorage.setItem('install-seen','1')});
+}
+async function pollUpdates(){
+ const role=document.body.dataset.page;
+ if(document.hidden)return;
+ try{
+  if(role==='admin' && window.refreshAdmin) await refreshAdmin(true);
+  if(role==='barber' && window.refreshBarber) await refreshBarber(true);
+  if(role==='client' && window.refreshClient) await refreshClient(true);
+ }catch(e){console.warn(e)}
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ showInstallOffer();
+ setInterval(pollUpdates,5000);
+});
+</script>
+<div id="installBanner" class="install-banner">
+ <div class="eyebrow">BARBER PRO NO SEU CELULAR</div>
+ <strong>Instale nosso aplicativo</strong>
+ <div class="small muted" style="margin-top:5px">Acesse seus agendamentos com mais praticidade pela tela inicial.</div>
+ <div class="install-actions"><button class="btn" id="installNow">Instalar / Como instalar</button><button class="btn btn-ghost" id="installLater">Agora não</button></div>
+</div>

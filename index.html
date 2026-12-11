@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>BARBER PRO</title>
+<style>
+:root{
+ --bg:#090909;--panel:#141414;--panel2:#1c1c1c;--line:#2c2c2c;
+ --gold:#d6b36a;--gold2:#b88d43;--white:#f7f5f0;--muted:#a5a19a;
+ --red:#d96b63;--green:#65bd88;--radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,64px);background:rgba(9,9,9,.96);position:sticky;top:0;z-index:20}
+.brand{font-weight:900;letter-spacing:.14em;font-size:19px}.brand span{color:var(--gold)}
+.nav{display:flex;align-items:center;gap:24px;color:#d8d5ce;font-size:13px}
+.nav a:hover{color:var(--gold)}
+.btn{border:0;border-radius:10px;padding:12px 17px;background:var(--gold);color:#17130c;font-weight:800;transition:.2s}
+.btn:hover{background:#e7c77e;transform:translateY(-1px)}
+.btn-outline{border:1px solid #66532e;color:var(--gold);background:transparent}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--white)}
+.btn-danger{background:#532522;color:#ffd8d4}
+.btn-small{padding:8px 11px;font-size:12px;border-radius:8px}
+.wrap{width:min(1240px,calc(100% - 40px));margin:auto}
+.hero{min-height:590px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:42px;padding:70px 0}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-.055em;margin:18px 0}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{font-size:16px;line-height:1.8;color:#bdb9b1;max-width:540px}
+.hero-photo{min-height:420px;border-radius:24px;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55)),url('https://images.unsplash.com/photo-1504658258077-9b4b7e6b5b2c?auto=format&fit=crop&w=1200&q=85') center/cover;position:relative;border:1px solid #383024}
+.hero-tag{position:absolute;bottom:22px;left:22px;background:rgba(10,10,10,.82);border:1px solid #594727;padding:14px 18px;border-radius:12px}
+.section{padding:54px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}
+h2{font-size:clamp(26px,3vw,38px);margin:8px 0;letter-spacing:-.03em}
+.muted{color:var(--muted)}.small{font-size:12px}.gold{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.card-body{padding:20px}.service-price{font-size:23px;color:var(--gold);font-weight:800}
+.barber-photo{width:100%;aspect-ratio:4/4.3;object-fit:cover;background:#222;display:block}
+.barber-card{overflow:hidden}.barber-card .card-body{padding:16px}
+.booking{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:start}
+.booking-aside{background:linear-gradient(145deg,#191610,#101010);border:1px solid #4b3d25;padding:28px;border-radius:var(--radius)}
+.form-card{padding:26px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+label{font-size:12px;color:#d0cbc2;font-weight:700}
+input,select,textarea{width:100%;background:#0c0c0c;border:1px solid #393939;border-radius:10px;padding:13px;color:var(--white);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.status{display:inline-flex;padding:6px 9px;border-radius:999px;font-size:11px;font-weight:800;background:#332a18;color:#e9c979}
+.status.green{background:#173323;color:#8bd4a7}.status.red{background:#3b211f;color:#efaaa4}.status.gray{background:#292929;color:#c6c6c6}
+.dashboard{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 76px)}
+.sidebar{border-right:1px solid var(--line);padding:25px 16px;background:#0d0d0d}
+.side-title{font-size:10px;letter-spacing:.18em;color:#777;text-transform:uppercase;padding:12px}
+.side-link{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:10px;color:#c5c1b9;font-size:13px;margin:3px 0}
+.side-link.active,.side-link:hover{background:#282114;color:var(--gold)}
+.main{padding:30px clamp(18px,3vw,42px);min-width:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}
+.stat{padding:19px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.stat strong{font-size:27px;display:block;margin-top:9px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:720px;background:var(--panel)}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}
+th{color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:.12em;background:#191711}
+tr:last-child td{border-bottom:0}
+.notice{padding:14px 16px;border:1px solid #4d4027;background:#1d1911;border-radius:12px;color:#e8d7b1;margin:12px 0}
+.empty{padding:34px;text-align:center;color:var(--muted)}
+.footer{border-top:1px solid var(--line);padding:30px 0;color:#8d8981;font-size:12px}
+.mobile-nav{display:none}
+.toast{position:fixed;bottom:22px;right:22px;z-index:99;background:#211d14;border:1px solid #6c572f;color:#f7e6bd;padding:14px 18px;border-radius:12px;box-shadow:0 10px 40px #0008}
+.modal-backdrop{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:60}
+.modal{width:min(520px,100%);background:#151515;border:1px solid #514326;border-radius:18px;padding:24px}
+.modal.open{display:flex}
+.install-banner{position:fixed;left:16px;right:16px;bottom:18px;z-index:50;background:#19160f;border:1px solid #6b552e;border-radius:16px;padding:17px;display:none;box-shadow:0 14px 50px #000b}
+.install-banner.show{display:block}
+.install-actions{display:flex;gap:10px;margin-top:12px}
+.profile-row{display:flex;align-items:center;gap:12px}
+.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#333}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;padding:50px 0}.hero-photo{min-height:350px}
+ .booking{grid-template-columns:1fr}.dashboard{grid-template-columns:1fr}
+ .sidebar{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .topbar{height:62px;padding:0 16px}.nav{display:none}.wrap{width:calc(100% - 28px)}
+ .hero{min-height:auto;padding:42px 0 30px;gap:24px}.hero-photo{min-height:280px}
+ h1{font-size:47px}.lead{font-size:14px}
+ .section{padding:35px 0}.section-head{align-items:start;flex-direction:column}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .card-body{padding:13px}.form-card{padding:17px}.form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .dashboard{display:block}.main{padding:22px 14px 88px}
+ .stats{gap:9px}.stat{padding:14px}.stat strong{font-size:22px}
+ .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:66px;background:#101010;border-top:1px solid var(--line);z-index:30;justify-content:space-around;align-items:center}
+ .mobile-nav a{font-size:10px;color:#b8b4ac;text-align:center;display:flex;flex-direction:column;gap:4px}
+ .mobile-nav a b{font-size:18px;color:var(--gold)}
+ .table-wrap{margin-left:-2px;margin-right:-2px}
+ .install-banner{bottom:76px}
+}
+</style>
+
+<script src="config.js"></script>
+</head>
+<body data-page="client">
+<header class="topbar">
+ <a class="brand" href="#">BARBER <span>PRO.</span></a>
+ <nav class="nav"><a href="#servicos">Serviços</a><a href="#profissionais">Profissionais</a><a href="#agendar">Agendar</a></nav>
+ <div><button class="btn btn-outline btn-small" id="loginOpen">Entrar</button> <button class="btn btn-small" id="registerOpen">Criar conta</button></div>
+</header>
+<main class="wrap">
+<section class="hero">
+ <div><div class="eyebrow">BARBEARIA • ESTILO • PRECISÃO</div>
+ <h1>SEU ESTILO.<br><em>SUA IDENTIDADE.</em></h1>
+ <p class="lead">Um atendimento pensado nos detalhes. Escolha seu profissional, encontre o melhor horário e agende em poucos passos.</p>
+ <a class="btn" href="#agendar">AGENDAR HORÁRIO →</a>
+ </div>
+ <div class="hero-photo"><div class="hero-tag"><div class="eyebrow">EXPERIÊNCIA PREMIUM</div><strong>Seu próximo corte começa aqui.</strong></div></div>
+</section>
+<section class="section" id="servicos">
+ <div class="section-head"><div><div class="eyebrow">O QUE FAZEMOS</div><h2>Serviços em destaque</h2></div><span class="muted small">Qualidade em cada detalhe</span></div>
+ <div class="grid" id="servicesGrid"><div class="card card-body">Carregando serviços...</div></div>
+</section>
+<section class="section" id="profissionais">
+ <div class="section-head"><div><div class="eyebrow">NOSSO TIME</div><h2>Escolha seu barbeiro</h2></div></div>
+ <div class="grid" id="barbersGrid"><div class="card card-body">Carregando profissionais...</div></div>
+</section>
+<section class="section" id="agendar">
+ <div class="section-head"><div><div class="eyebrow">RESERVE SEU MOMENTO</div><h2>Agende seu horário</h2></div></div>
+ <div class="booking">
+  <aside class="booking-aside"><div class="eyebrow">SIMPLES E RÁPIDO</div><h2>Seu horário, do seu jeito.</h2><p class="muted">Selecione serviço, profissional e horário. Se estiver disponível, a confirmação acontece automaticamente.</p><p class="small gold">Pagamento presencial: PIX ou cartão.</p></aside>
+  <div class="card form-card">
+   <form id="bookingForm" class="form-grid">
+    <div class="field"><label>Serviço</label><select id="serviceSelect" required><option value="">Selecione</option></select></div>
+    <div class="field"><label>Barbeiro</label><select id="barberSelect" required><option value="">Selecione</option></select></div>
+    <div class="field"><label>Data</label><input type="date" id="dateSelect" required></div>
+    <div class="field"><label>Horário disponível</label><select id="timeSelect" required><option value="">Selecione data e barbeiro</option></select></div>
+    <div class="field"><label>Forma de pagamento</label><select id="paymentSelect"><option>PIX</option><option>Cartão</option></select></div>
+    <div class="field"><label>Seu nome</label><input id="customerName" placeholder="Nome completo" required></div>
+    <div class="field full"><label>Observação (opcional)</label><input id="bookingNote" placeholder="Alguma preferência?"></div>
+    <div class="field full"><button class="btn" type="submit">CONFIRMAR AGENDAMENTO</button><p class="small muted" id="bookingHint">Entre na sua conta para agendar e acompanhar seus horários.</p></div>
+   </form>
+  </div>
+ </div>
+</section>
+<section class="section" id="myAppointments">
+ <div class="section-head"><div><div class="eyebrow">SUA CONTA</div><h2>Meus agendamentos</h2></div></div>
+ <div class="card" id="clientAppointments"><div class="empty">Entre na sua conta para visualizar seus agendamentos.</div></div>
+</section>
+</main>
+<footer class="footer"><div class="wrap">BARBER PRO. <span class="gold">ESTILO • PRECISÃO • QUALIDADE</span></div></footer>
+<nav class="mobile-nav"><a href="#"><b>⌂</b>Início</a><a href="#servicos"><b>✂</b>Serviços</a><a href="#agendar"><b>＋</b>Agendar</a><a href="#myAppointments"><b>◷</b>Agenda</a></nav>
+<div class="modal-backdrop" id="authModal"><div class="modal">
+ <div class="section-head"><div><div class="eyebrow">BARBER PRO</div><h2 id="authTitle">Entrar</h2></div><button class="btn btn-ghost btn-small" id="authClose">✕</button></div>
+ <form id="authForm" class="form-grid">
+  <div class="field full" id="nameField" style="display:none"><label>Nome completo</label><input id="authName"></div>
+  <div class="field full"><label>E-mail</label><input type="email" id="authEmail" required></div>
+  <div class="field full"><label>Senha</label><input type="password" id="authPassword" required minlength="8"></div>
+  <div class="field full"><button class="btn" id="authSubmit">ENTRAR</button></div>
+ </form><p class="small muted">A senha deve ter pelo menos 8 caracteres.</p>
+</div></div>
+<div id="toast"></div>
+<script>
+const $ = (s,root=document)=>root.querySelector(s);
+const $$ = (s,root=document)=>[...root.querySelectorAll(s)];
+function toast(msg){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.append(t)}t.textContent=msg;setTimeout(()=>t.remove(),3500)}
+function callServer(name,...args){
+ return new Promise((resolve,reject)=>{
+  if(typeof google === 'undefined' || !google.script || !google.script.run){reject(new Error('Abra esta página pela implantação do Google Apps Script.'));return}
+  const runner=google.script.run.withSuccessHandler(resolve).withFailureHandler(e=>reject(new Error(e.message||String(e))));
+  runner[name](...args);
+ });
+}
+function fmtDate(d){if(!d)return '—';try{return new Date(d+'T12:00:00').toLocaleDateString('pt-BR')}catch(e){return d}}
+function statusPill(s){
+ const cls=s==='Confirmado'||s==='Concluído'?'green':s?.includes('Cancelado')?'red':s==='Não compareceu'?'gray':'';
+ return `<span class="status ${cls}">${s||'—'}</span>`;
+}
+function showInstallOffer(){
+ const key='barberpro-install-dismissed';
+ if(localStorage.getItem(key))return;
+ const banner=$('#installBanner');if(!banner)return;
+ let deferred=null;
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;banner.classList.add('show')});
+ setTimeout(()=>{if(!deferred&&!sessionStorage.getItem('install-seen'))banner.classList.add('show')},1800);
+ $('#installNow')?.addEventListener('click',async()=>{
+  if(deferred){deferred.prompt();await deferred.userChoice;banner.classList.remove('show')}
+  else{alert('Para adicionar à tela inicial: no Android, abra o menu ⋮ do navegador e escolha "Instalar app" ou "Adicionar à tela inicial". No iPhone, toque em Compartilhar e depois "Adicionar à Tela de Início".')}
+ });
+ $('#installLater')?.addEventListener('click',()=>{banner.classList.remove('show');localStorage.setItem(key,'1');sessionStorage.setItem('install-seen','1')});
+}
+async function pollUpdates(){
+ const role=document.body.dataset.page;
+ if(document.hidden)return;
+ try{
+  if(role==='admin' && window.refreshAdmin) await refreshAdmin(true);
+  if(role==='barber' && window.refreshBarber) await refreshBarber(true);
+  if(role==='client' && window.refreshClient) await refreshClient(true);
+ }catch(e){console.warn(e)}
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ showInstallOffer();
+ setInterval(pollUpdates,5000);
+});
+</script>
+<div id="installBanner" class="install-banner">
+ <div class="eyebrow">BARBER PRO NO SEU CELULAR</div>
+ <strong>Instale nosso aplicativo</strong>
+ <div class="small muted" style="margin-top:5px">Acesse seus agendamentos com mais praticidade pela tela inicial.</div>
+ <div class="install-actions"><button class="btn" id="installNow">Instalar / Como instalar</button><button class="btn btn-ghost" id="installLater">Agora não</button></div>
+</div>
+
+<script>
+let clientToken=localStorage.getItem('bp_client_token')||'';
+let services=[],barbers=[];
+function authOpen(mode){$('#authModal').classList.add('open');$('#authTitle').textContent=mode==='register'?'Criar conta':'Entrar';$('#nameField').style.display=mode==='register'?'flex':'none';$('#authForm').dataset.mode=mode}
+$('#loginOpen').onclick=()=>authOpen('login');$('#registerOpen').onclick=()=>authOpen('register');$('#authClose').onclick=()=>$('#authModal').classList.remove('open');
+async function loadCatalog(){
+ try{
+  const data=await callServer('getPublicCatalog');services=data.services||[];barbers=data.barbers||[];
+  $('#servicesGrid').innerHTML=services.length?services.map(s=>`<article class="card card-body"><div class="eyebrow">${s.category||'SERVIÇO'}</div><h3>${s.name}</h3><p class="muted small">${s.duration} minutos</p><div class="service-price">R$ ${Number(s.price).toFixed(2).replace('.',',')}</div></article>`).join(''):'<div class="empty">Os serviços serão cadastrados pela barbearia.</div>';
+  $('#barbersGrid').innerHTML=barbers.length?barbers.map(b=>`<article class="card barber-card"><img class="barber-photo" src="${escapeAttr(imageUrl(b.photo)||'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600')}" alt="Foto de ${b.name}"><div class="card-body"><h3>${b.name}</h3><p class="muted small">${b.specialty||'Barbeiro'}</p><button class="btn btn-outline btn-small" onclick="selectBarber('${b.id}')">Agendar com este profissional</button></div></article>`).join(''):'<div class="empty">Em breve, nossa equipe estará aqui.</div>';
+  $('#serviceSelect').innerHTML='<option value="">Selecione</option>'+services.map(s=>`<option value="${s.id}">${s.name} — R$ ${Number(s.price).toFixed(2).toFixed(2)}</option>`).join('');
+  $('#barberSelect').innerHTML='<option value="">Selecione</option>'+barbers.map(b=>`<option value="${b.id}">${b.name}</option>`).join('');
+ }catch(e){toast(e.message)}
+}
+window.selectBarber=id=>{$('#barberSelect').value=id;location.hash='#agendar';loadTimes()};
+async function loadTimes(){
+ const date=$('#dateSelect').value,bid=$('#barberSelect').value,sid=$('#serviceSelect').value;
+ if(!date||!bid||!sid)return;
+ try{const r=await callServer('getAvailableTimes',bid,sid,date);$('#timeSelect').innerHTML='<option value="">Selecione</option>'+r.times.map(t=>`<option value="${t}">${t}</option>`).join('');if(!r.times.length)$('#timeSelect').innerHTML='<option value="">Sem horários disponíveis</option>'}catch(e){toast(e.message)}
+}
+$('#dateSelect').min=new Date().toISOString().slice(0,10);
+['dateSelect','barberSelect','serviceSelect'].forEach(id=>$('#'+id).addEventListener('change',loadTimes));
+$('#authForm').onsubmit=async e=>{e.preventDefault();const mode=e.currentTarget.dataset.mode;try{
+ let r;if(mode==='register')r=await callServer('registerCustomer',$('#authName').value,$('#authEmail').value,$('#authPassword').value);
+ else r=await callServer('login','cliente',$('#authEmail').value,$('#authPassword').value);
+ clientToken=r.token;localStorage.setItem('bp_client_token',clientToken);$('#authModal').classList.remove('open');toast('Acesso realizado!');refreshClient();
+ }catch(err){toast(err.message)}};
+$('#bookingForm').onsubmit=async e=>{e.preventDefault();if(!clientToken){authOpen('login');toast('Entre ou crie sua conta para agendar.');return}
+ try{const r=await callServer('createAppointment',clientToken,{serviceId:$('#serviceSelect').value,barberId:$('#barberSelect').value,date:$('#dateSelect').value,time:$('#timeSelect').value,payment:$('#paymentSelect').value,note:$('#bookingNote').value});
+ toast('Agendamento confirmado!');e.target.reset();loadTimes();refreshClient();
+ }catch(err){toast(err.message);loadTimes()}
+};
+window.refreshClient=async silent=>{if(!clientToken)return;try{const d=await callServer('getCustomerAppointments',clientToken);$('#clientAppointments').innerHTML=d.length?d.map(a=>`<div class="card-body" style="border-bottom:1px solid var(--line)"><div class="profile-row"><div style="flex:1"><strong>${a.serviceName}</strong><div class="small muted">${fmtDate(a.date)} • ${a.time} • ${a.barberName}</div></div>${statusPill(a.status)}</div>${a.status==='Confirmado'?`<button class="btn btn-danger btn-small" style="margin-top:12px" onclick="cancelMyAppointment('${a.id}')">Cancelar agendamento</button>`:''}</div>`).join(''):'<div class="empty">Você ainda não possui agendamentos.</div>'}catch(e){if(!silent)toast(e.message)}};
+window.cancelMyAppointment=async id=>{if(!confirm('Deseja cancelar este agendamento?'))return;try{await callServer('cancelAppointment',clientToken,id);toast('Agendamento cancelado.');refreshClient()}catch(e){toast(e.message)}};
+loadCatalog();
+</script></body></html>
